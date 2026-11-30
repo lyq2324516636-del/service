@@ -60,6 +60,7 @@ func (s *qHttp) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		// No trace
 		s.mux.ServeHTTP(w, r)
+		return
 	}
 
 	span, ctx := opentracing.StartSpanFromContext(r.Context(), r.Method+" "+r.URL.Path, opentracing.ChildOf(parentSpanCtx))
